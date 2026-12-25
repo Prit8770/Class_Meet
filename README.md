@@ -148,5 +148,9 @@ Configure the required environment variables before starting the application.
 
 https://github.com/Prit8770/Class\_Meet
 
+## Development Approach
+
+The project is being developed in stages, starting with the frontend, backend, database integration, and real-time communication. Additional meeting and collaboration features will be added as development progresses.
+
 
 
