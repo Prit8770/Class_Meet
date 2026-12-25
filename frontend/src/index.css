@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* ─────────────────────────────────────────────────────────
+   EduMark Colour Tokens
+───────────────────────────────────────────────────────── */
+:root {
+  --navy-bg:      #0b1d45;
+  --navy-surface: #0e2456;
+  --navy-card:    #163068;
+  --navy-border:  rgba(255, 255, 255, 0.10);
+  --amber:        #f59e0b;
+  --amber-hover:  #fbbf24;
+  --amber-muted:  rgba(245, 158, 11, 0.15);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-light-bg text-light-text antialiased
+           selection:bg-primary-500 selection:text-white
+           transition-colors duration-200 min-h-screen overflow-x-hidden;
+  }
+
+  .dark body {
+    @apply bg-dark-bg text-dark-text;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* ── EduMark Navy Card ── */
+  .glass {
+    @apply bg-white border border-black/8 rounded-2xl shadow-card-navy transition-all duration-300;
+  }
+
+  .dark .glass {
+    background-color: var(--navy-card);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-panel {
+    @apply bg-white/60 backdrop-blur-2xl border border-black/5 rounded-2xl;
+  }
+
+  .dark .glass-panel {
+    background-color: rgba(14, 36, 86, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-input {
+    @apply bg-white border border-black/10 rounded-[12px] px-4 py-3 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all placeholder:text-slate-400;
+  }
+
+  .dark .glass-input {
+    background-color: var(--navy-card);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #f1f5f9;
+  }
+
+  /* ── Primary CTA = solid amber ── */
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-400 text-white font-bold
+           px-5 py-2.5 rounded-[12px] shadow-glow-amber
+           active:scale-[0.97] transition-all duration-200
+           flex items-center justify-center gap-2;
+  }
+
+  /* ── Secondary = navy/white outline ── */
+  .btn-secondary {
+    @apply bg-transparent border-2 border-white/30 hover:bg-white/10
+           text-white font-semibold px-5 py-2.5 rounded-[12px]
+           transition-all duration-200 flex items-center justify-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-rose-600 hover:bg-rose-500 text-white font-bold
+           px-5 py-2.5 rounded-[12px] shadow-lg shadow-rose-500/25
+           active:scale-[0.97] transition-all duration-200
+           flex items-center justify-center gap-2;
+  }
+
+  /* ── EduMark Amber feature card ── */
+  .card-amber {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--amber);
+    color: var(--navy-bg);
+    transition: all 0.3s;
+  }
+  .card-amber:hover { transform: translateY(-4px); }
+
+  /* ── EduMark Navy feature card ── */
+  .card-navy {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--navy-card);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s;
+  }
+  .card-navy:hover { transform: translateY(-4px); }
+}
+
+/* ── Animated Navy Gradient Hero ── */
+.bg-hero-navy {
+  background: linear-gradient(135deg, #0b1d45 0%, #163068 50%, #0e2456 100%);
+}
+
+/* ── Subtle mesh overlay ── */
+.bg-gradient-mesh {
+  background-image:
+    radial-gradient(at 20% 20%, rgba(245, 158, 11, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(30, 58, 122, 0.25) 0px, transparent 50%),
+    radial-gradient(at 50% 10%, rgba(251, 191, 36, 0.06) 0px, transparent 50%);
+}
+
+/* ── Custom scrollbars ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Video element ── */
+video {
+  @apply rounded-2xl object-cover w-full h-full;
+  background-color: #040d20;
+}
+
+/* ── Amber shimmer text ── */
+.text-amber-gradient {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24, #fcd34d, #f59e0b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Stats card (glassmorphic on hero) ── */
+.stat-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+}
+
+/* ── Keyframes ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
